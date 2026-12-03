@@ -1,12 +1,10 @@
 module program_counter (
-
-input clk,
-input reset,
-input enable,
-input jump,
-input [7:0] jump_address,
-output reg [7:0] pc_output
-
+    input clk,
+    input reset,
+    input enable, //if the pc is enabled then add 1 to move to the next address
+    input jump,
+    input [7:0] jump_address, //The address to jump to
+    output reg [7:0] pc_output
 );
 
 always @(posedge clk) begin
