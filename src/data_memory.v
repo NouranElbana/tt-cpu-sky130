@@ -1,16 +1,15 @@
 module data_memory (
-
     input clk,
     input reset,
     input mem_write,    // STORE sets mem_write = 1
-    input [7:0] write_data, //what value to write
-    input [2:0] address,    //which location to access
-    output [7:0] read_data   // tells the cpu what value is stored at the selected address
-
+    input [7:0] write_data, //Value to write
+    input [2:0] address,    //Address to access
+    output [7:0] read_data   // Output the value
 );
 
 reg [7:0] memory [0:7];
 assign read_data = memory[address];
+
 integer i;
 
 always @(posedge clk) begin
@@ -21,11 +20,8 @@ always @(posedge clk) begin
     end
 
     else if (mem_write) begin
-
     memory[address] <= write_data;
-
     end
 end
-
 
 endmodule
