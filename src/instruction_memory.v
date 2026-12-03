@@ -1,24 +1,21 @@
 module instruction_memory (
-
-    input [7:0] address,
-    output [15:0] instruction
+    input [7:0] address, //Selects which instruction to read
+    output [15:0] instruction //Outputs the selected instruction
 );
 
-reg [15:0] memory [0:15];
-assign instruction = (address < 8'd16) ? memory[address] : 16'b0 ;
+reg [15:0] memory [0:15];  //16 instructions each instruction is 16 bit long because our instruction decoder
+
+//Prevents the CPU from reading more than 16 instructions becuase PC allows 256
+assign instruction = (address < 8'd16) ? memory[address] : 16'b0;
 
 integer i;
 
-initial begin
+initial begin //initialises all 16 locations to zero
     for (i = 0; i < 16; i = i + 1) begin
-
         memory[i] = 16'b0;
-
     end
 
-    //Our ROM 
-
-
+    //ROM 
     // Load initial values
     memory[0]  = 16'b1000_001_00001010_0; // LOADI R1, 10
     memory[1]  = 16'b1000_010_00010100_0; // LOADI R2, 20
@@ -44,8 +41,6 @@ initial begin
     // JUMP 4
    memory[12] = 16'b1001_00000100_0000; 
 
-
 end
-
 
 endmodule
