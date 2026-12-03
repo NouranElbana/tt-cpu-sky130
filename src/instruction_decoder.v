@@ -6,7 +6,7 @@ module instruction_decoder (
     output [2:0] srca,
     output [2:0] srcb,
     output [7:0] immediate,
-    output [7:0] jump_address
+    output [7:0] jump_address //8 bits because the PC is 8 bits long
 
 );
 
