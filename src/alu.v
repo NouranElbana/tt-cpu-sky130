@@ -45,11 +45,10 @@ always @(*) begin   //Runs always when a relevant input changes, usually describ
     // SHR
     3'b111: Y = A >> 1;  
 
-    //Set Y = 0 for unused opcodes
+    //Set Y = 0 for unused opcodes or a default statement to prevent latch
     default: Y = 8'b00000000;
 
     endcase
 
 end
-
 endmodule
