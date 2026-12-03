@@ -1,8 +1,8 @@
 module cpu_8bit (
     input clk,
     input reset,
-    output [7:0] pc_debug,
-    output [7:0] result_debug
+    output [7:0] pc_debug, //Shows the current Program Counter address
+    output [7:0] result_debug //Shows the current ALU result
 );
 
     wire [7:0] pc_address;
@@ -10,6 +10,7 @@ module cpu_8bit (
     wire pc_enable;
     wire pc_jump;
     wire [7:0] jump_address;
+
     wire [3:0] opcode;
     wire [2:0] destination;
     wire [2:0] srca;
@@ -32,6 +33,10 @@ module cpu_8bit (
                         (writeback_sel == 2'b01) ? immediate :
                         (writeback_sel == 2'b10) ? memory_read_data :
                         8'b00000000;
+    //The Register File has two read ports, A and B, allowing it to read two registers
+    //For arithmetic instructions (e.g. ADD), Port A reads srca and Port B reads srcb
+    //For STORE, the CPU needs to read the register containing the value to store in Data Memory
+    //A multiplexer selects which register address goes to Port A
     assign read_addr_a = (opcode == 4'b1011) ? destination : srca;
     
 program_counter pc_inst (
@@ -40,7 +45,7 @@ program_counter pc_inst (
     .enable(pc_enable),
     .jump(pc_jump),
     .jump_address(jump_address),
-    .pc_output(pc_address)
+    .pc_output(pc_address)  //The Program Counter stores the address of the current instruction
 
 );
 
